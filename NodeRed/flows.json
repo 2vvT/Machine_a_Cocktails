@@ -1,0 +1,22 @@
+[
+    {
+        "id": "2946038ce6278563",
+        "type": "function",
+        "z": "f5116ea1b3769b6e",
+        "name": "function 13",
+        "func": "// On récupère l'ID qui a été isolé par le nœud \"change\"\nlet id = msg.payload;\n\n// Sécurité : si l'ID est vide, on n'exécute pas la suite\nif (!id) {\n    node.error(\"Aucun ID reçu dans la requête !\");\n    return null;\n}\n\n// On prépare la requête SQL exacte pour ta table \"Menu\"\n// On sélectionne les colonnes correspondantes à tes pompes\nconst sql = \"SELECT Jus_ananas, Jus_mangue, Jus_fruit_passion, Eau_coco FROM Menu WHERE id = \" + id + \";\";\n\n// On envoie la requête au nœud MySQL via le payload et le topic (pour être sûr)\nmsg.payload = sql;\nmsg.topic = sql;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 940,
+        "wires": [
+            [
+                "778499c42ac637d6"
+            ]
+        ]
+    }
+]

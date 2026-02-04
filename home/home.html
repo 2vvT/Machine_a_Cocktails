@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="home.css">
+    <title>Cocktails - Chooser</title>
+</head>
+
+<body>
+    <header>
+        <a href="./home.html">
+            <img src="../images/logo-removebg-preview.png" class="logo">
+        </a>
+        <h1 class="headerTitle">Machine de cocktails</h1>
+        <div class="header-buttons">
+            <button class="startbtn" id="start">Démarrer</button>
+            <button class="settbtn" id="cree">Créer</button>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- Pop up Créer IA -->
+        <div class="back" id="back">
+            <div class="Popup-Créer">
+                <div class="glass-fill" id="glassFill"></div>
+                
+                <div class="popup-content">
+                    <button class="close" id="close">&times;</button>
+                    <h3>Créez votre cocktail ! 🍹</h3>
+                    <p class="subtitle">Ajoutez jusqu'à 250 mL d'ingrédients</p>
+                    <input type="text" class="cocktail-name" id="cocktailName" placeholder="Ex : Mon Cocktail Tropical" maxlength="30">
+                    <div class="progress-info">
+                        <div>
+                            <div class="ml-counter">
+                                <span id="currentMl">0</span> / 250 mL
+                            </div>
+                            <div class="ml-label">Volume total</div>
+                        </div>
+                        <div class="full-warning" id="fullWarning">
+                            🚫 Verre plein !
+                        </div>
+                    </div>
+                    <div class="ingredients-section">
+                        <div class="ingredient-item" data-ingredient="ananas">
+                            <div class="ingredient-header">
+                                <div class="ingredient-name">
+                                    🍍
+                                    Jus d'Ananas
+                                </div>
+                                <span class="ingredient-amount" id="ananas-amount">0 mL</span>
+                            </div>
+                            <div class="controls">
+                                <button class="control-btn" onclick="changeAmount('ananas', -10)">−</button>
+                                <button class="control-btn" onclick="changeAmount('ananas', 10)">+</button>
+                            </div>
+                        </div>
+                    
+                        <div class="ingredient-item" data-ingredient="mangue">
+                            <div class="ingredient-header">
+                                <div class="ingredient-name">
+                                    🥭
+                                    Jus de Mangue
+                                </div>
+                                <span class="ingredient-amount" id="mangue-amount">0 mL</span>
+                            </div>
+                            <div class="controls">
+                                <button class="control-btn" onclick="changeAmount('mangue', -10)">−</button>
+                                <button class="control-btn" onclick="changeAmount('mangue', 10)">+</button>
+                            </div>
+                        </div>
+                    
+                        <div class="ingredient-item" data-ingredient="passion">
+                            <div class="ingredient-header">
+                                <div class="ingredient-name">
+                                    🌺
+                                    Jus de Passion
+                                </div>
+                                <span class="ingredient-amount" id="passion-amount">0 mL</span>
+                            </div>
+                            <div class="controls">
+                                <button class="control-btn" onclick="changeAmount('passion', -10)">−</button>
+                                <button class="control-btn" onclick="changeAmount('passion', 10)">+</button>
+                            </div>
+                        </div>
+                    
+                        <div class="ingredient-item" data-ingredient="coco">
+                            <div class="ingredient-header">
+                                <div class="ingredient-name">
+                                    🥥
+                                    Eau de Coco
+                                </div>
+                                <span class="ingredient-amount" id="coco-amount">0 mL</span>
+                            </div>
+                            <div class="controls">
+                                <button class="control-btn" onclick="changeAmount('coco', -10)">−</button>
+                                <button class="control-btn" onclick="changeAmount('coco', 10)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="btn-container">
+                        <button class="btn reset-btn" onclick="resetAll()">Réinitialiser</button>
+                        <button class="btn create-btn" id="createBtn" onclick="createCocktail()">
+                            Créer mon cocktail
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Panneau latérale resources-->
+        <div id="overlay"></div>
+        <button class="BtnSidePanel" onclick="togglepanel()">⭅</button>
+
+        <div class="SidePanel" id="panel">
+            <span class="closeStock">&times;</span>
+            <div class="SPtitle">
+                <h1>Ingrédients disponibles :</h1>
+            </div>
+            <div class="SPdescri">
+                <p>C'est ici que vous verrez la quantité qu'il reste dans chaque bouteille de jus !</p>
+            </div>
+            <div>
+                <h3 class="StockTitle">Jus d'Ananas</h3>
+                <div class="BarreStockContainer">0%</div>
+                <h3 class="StockTitle">Jus de Mangue</h3>
+                <div class="BarreStockContainer">0%</div>
+                <h3 class="StockTitle">Jus de Passion</h3>
+                <div class="BarreStockContainerD">0%</div>
+                <h3 class="StockTitle">Eau de Coco</h3>
+                <div class="BarreStockContainerD">0%</div>
+            </div>
+
+        </div>
+                
+
+
+        <!-- Les cocktails -->
+        <div class="main-title">
+            <h2>Cocktails disponibles :</h2>
+        </div>
+
+        <div class="cocktails-grid">
+            <div class="cocktail-card">
+                <button class="details" id="Ananas_Coco_Fresh" data-name="Ananas Coco Fresh">Plus de détails</button>
+                <h3><span class="cocktail-emoji">🍍</span> Ananas Coco Fresh</h3>
+                <p class="cocktail-description">Cocktail tropical rafraîchissant pour une expérience exotique</p>
+                <p class="ingre">Ingrédients :</p>
+                <ul class="ingredients">
+                    <li>Jus d'Ananas</li>
+                    <li>Eau de Coco</li>
+                </ul>
+                <button class="btn-select" data-id="1">Sélectionner</button>
+            </div>
+            <div class="back" id="backDetails1">
+                <div class="Popup-details">
+                    <span class="close" id="closeDetails1">&times;</span>
+                    <div class="details-top">
+                        <h1 class="emojis-details">🍍</h1>
+                        <h3 class="ACFdetails">Ananas Coco Fresh</h3>
+                        <p>Évadez-vous sur une plage de sable blanc ! L'ananas juteux rencontre la douceur crémeuse de la coco pour un moment de pure fraîcheur tropicale. Le coup de soleil garanti ! ☀️</p>
+                    </div>
+                        <h3 class="ingre-details">🧃 Ingrédients :</h3>
+                        <div class="container-ingre">
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🍍</span>Jus d'Ananas</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥥</span>Eau de Coco</button>
+                            <div>
+                                <button class="ml-ingre1-12">150 ml</button>
+                                <button class="ml-ingre2-12">100 ml</button>
+                            </div>
+                        </div>
+                        <div class="details-section">
+                            <h3>📝 Préparation</h3>
+                            <p>Mélanger le jus d'ananas frais avec l'eau de coco. Servir frais avec des glaçons pour une expérience tropicale optimale. Décorer avec une tranche d'ananas sur le bord du verre.</p>
+                        </div>
+                    <button class="btn-select-details">Sélectionner ce Cocktail</button>
+                </div>                
+            </div>
+
+
+            <div class="cocktail-card">
+                <button class="details" id="Mango_Passion" data-name="Mango Passion">Plus de détails</button>
+                <h3><span class="cocktail-emoji">🥭</span> Mango Passion</h3>
+                <p class="cocktail-description">Mélange fruité et passionné de saveurs tropicales</p>
+                <p class="ingre">Ingrédients :</p>
+                <ul class="ingredients">
+                    <li>Jus de Mangue</li>
+                    <li>Jus de Passion</li>
+                </ul>
+                <button class="btn-select" data-id="2">Sélectionner</button>
+            </div>
+            <div class="back" id="backDetails2">
+                <div class="Popup-details">
+                    <span class="close" id="closeDetails2">&times;</span>
+                    <div class="details-top">
+                        <h1 class="emojis-details">🥭</h1>
+                        <h3 class="ACFdetails">Mango Passion</h3>
+                        <p>Un tourbillon fruité et rafraîchissant où la mangue juteuse enlace la vivacité du fruit de la passion. Une recette solaire, douce et acidulée, qui reveille les sens dès la première gorgée. 🔥</p>
+                    </div>
+                        <h3 class="ingre-details">🧃 Ingrédients :</h3>
+                        <div class="container-ingre">
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥭</span>Jus de Mangue</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🌺</span>Jus de Passion</button>
+                            <div>
+                                <button class="ml-ingre1-12">140 ml</button>
+                                <button class="ml-ingre2-12">110 ml</button>
+                            </div>
+                        </div>
+                        <div class="details-section">
+                            <h3>📝 Préparation</h3>
+                            <p>Mangue et fruit de la passion sont mixés à la perfection, puis délicatement allongés de glace pour révéler toute leur fraîcheur. Un cocktail sans alcool, onctueux et intensément fruité, pensé pour un plaisir simple et rafraîchissant.</p>
+                        </div>
+                    <button class="btn-select-details">Sélectionner ce Cocktail</button>
+                </div>                
+            </div>
+
+
+            <div class="cocktail-card">
+                <button class="details" id="Tropical_Light" data-name="Tropical Light">Plus de détails</button>
+                <h3><span class="cocktail-emoji">🌴</span>Tropical Light</h3>
+                <p class="cocktail-description">Version légère et équilibrée d'un cocktail tropical</p>
+                <p class="ingre">Ingrédients :</p>
+                <ul class="ingredients">
+                    <li>Eau de Coco</li>
+                    <li>Jus d'Ananas</li>
+                    <li>Jus de Mangue</li>
+                </ul>
+                <button class="btn-select" data-id="3">Sélectionner</button>
+            </div>
+            <div class="back" id="backDetails3">
+                <div class="Popup-details">
+                    <span class="close" id="closeDetails3">&times;</span>
+                    <div class="details-top">
+                        <h1 class="emojis-details">🌴</h1>
+                        <h3 class="ACFdetails">Tropical Light</h3>
+                        <p>Un mélange doux et rafraîchissant où l’eau de coco légère s’harmonise avec la mangue veloutée et l’ananas juteux, pour un virgin cocktail exotique, frais et naturellement gourmand.</p>
+                    </div>
+                        <h3 class="ingre-details">🧃 Ingrédients :</h3>
+                        <div class="container-ingre">
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥥   </span>Eau de Coco</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🍍   </span>Jus d'Ananas</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥭   </span>Jus de Mangue</button>
+                            <div>
+                                <button class="ml-ingre1-34">120 ml</button>
+                                <button class="ml-ingre2-34">80 ml</button>
+                                <button class="ml-ingre3-34">50 ml</button>
+                            </div>
+                        </div>
+                        <div class="details-section">
+                            <h3>📝 Préparation</h3>
+                            <p>Coupez la mangue et l’ananas en morceaux, puis mixez-les jusqu’à obtenir une texture lisse. Versez le mélange dans un verre rempli de glace, complétez avec de l’eau de coco bien fraîche et mélangez délicatement. Servez aussitôt pour une fraîcheur maximale.</p>
+                        </div>
+                    <button class="btn-select-details">Sélectionner ce Cocktail</button>
+                </div>                
+            </div>
+
+
+            <div class="cocktail-card">
+                <button class="details" id="Passion_Breeze" data-name="Passion Breeze">Plus de détails</button>
+                <h3><span class="cocktail-emoji">🌺</span> Passion Breeze</h3>
+                <p class="cocktail-description">Brise exotique aux notes de fruits de la passion</p>
+                <p class="ingre">Ingrédients :</p>
+                <ul class="ingredients">
+                    <li>Jus de Passion</li>
+                    <li>Jus d'Ananas</li>
+                    <li>Eau de coco</li>
+                </ul>
+                <button class="btn-select" data-id="4">Sélectionner</button>
+            </div>
+            <div class="back" id="backDetails4">
+                <div class="Popup-details">
+                    <span class="close" id="closeDetails4">&times;</span>
+                    <div class="details-top">
+                        <h1 class="emojis-details">🌺</h1>
+                        <h3 class="ACFdetails">Passion Breeze</h3>
+                        <p>Une alliance exotique et gourmande où l’intensité du fruit de la passion rencontre l’ananas juteux, adoucie par la rondeur délicate de la coco, pour un virgin cocktail frais et irrésistible.</p>
+                    </div>
+                        <h3 class="ingre-details">🧃 Ingrédients :</h3>
+                        <div class="container-ingre">
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🌺</span>Jus de Passion</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🍍</span>Jus d'Ananas</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥥</span>Eau de Coco</button>
+                            <div>
+                                <button class="ml-ingre1-34">90 ml</button>
+                                <button class="ml-ingre2-34">100 ml</button>
+                                <button class="ml-ingre3-34">60 ml</button>
+                            </div>
+                        </div>
+                        <div class="details-section">
+                            <h3>📝 Préparation</h3>
+                            <p>Mixez la pulpe de fruit de la passion avec l’ananas jusqu’à obtenir un mélange lisse. Versez dans un verre rempli de glace, ajoutez la coco bien fraîche, puis remuez doucement pour harmoniser les saveurs. Servez immédiatement.</p>
+                        </div>
+                    <button class="btn-select-details">Sélectionner ce Cocktail</button>
+                </div>                
+            </div>
+
+            <div class="cocktail-card">
+                <button class="details" id="Golden_Island" data-name="Golden Island">Plus de détails</button>
+                <h3><span class="cocktail-emoji">🌞</span> Golden Island</h3>
+                <p class="cocktail-description">Le cocktail complet pour un voyage tropical intense</p>
+                <p class="ingre">Ingrédients :</p>
+                <ul class="ingredients">
+                    <li>Jus d'Ananas</li>
+                    <li>Jus de Mangue</li>
+                    <li>Jus de Passion</li>
+                    <li>Eau de Coco</li>
+                </ul>
+                <button class="btn-select" data-id="5">Sélectionner</button>
+            </div>
+            <div class="back" id="backDetails5">
+                <div class="Popup-details">
+                    <span class="close" id="closeDetails5">&times;</span>
+                    <div class="details-top">
+                        <h1 class="emojis-details">🌞</h1>
+                        <h3 class="ACFdetails">Golden Island</h3>
+                        <p>Un cocktail intensément exotique où l’ananas, généreusement présent, apporte une fraîcheur juteuse et vibrante, sublimée par le fruit de la passion, la douceur de la mangue et la rondeur délicate de la coco. Un équilibre fruité et ultra gourmand.</p>
+                    </div>
+                        <h3 class="ingre-details">🧃 Ingrédients :</h3>
+                        <div class="container-ingre">
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🍍</span>Jus d'Ananas</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥭</span>Jus de Mangue</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🌺</span>Jus de Passion</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥥</span>Eau de Coco</button>
+                            <div>
+                                <button class="ml-ingre1-56">90 ml</button>
+                                <button class="ml-ingre2-56">70 ml</button>
+                                <button class="ml-ingre3-56">40 ml</button>
+                                <button class="ml-ingre4-56">50 ml</button>
+                            </div>
+                        </div>
+                        <div class="details-section">
+                            <h3>📝 Préparation</h3>
+                            <p>Mixez généreusement l’ananas avec la mangue et la pulpe de fruit de la passion jusqu’à obtenir une texture bien lisse. Versez le mélange dans un verre rempli de glace, ajoutez la coco pour apporter de la douceur, puis mélangez délicatement. Servez bien frais.</p>
+                        </div>
+                    <button class="btn-select-details">Sélectionner ce Cocktail</button>
+                </div>                
+            </div>
+
+            <div class="cocktail-card">
+                <button class="details" id="Exotic_Harmony" data-name="Exotic Harmony">Plus de détails</button>
+                <h3><span class="cocktail-emoji">✨</span> Exotic Harmony</h3>
+                <p class="cocktail-description">Harmonie parfaite de tous les fruits exotiques</p>
+                <p class="ingre">Ingrédients :</p>
+                <ul class="ingredients">
+                    <li>Jus de Mangue</li>
+                    <li>Eau de Coco</li>
+                    <li>Jus d'Ananas</li>
+                    <li>Jus de Passion</li>
+                </ul>
+                <button class="btn-select" data-id="6">Sélectionner</button>
+            </div>
+            <div class="back" id="backDetails6">
+                <div class="Popup-details">
+                    <span class="close" id="closeDetails6">&times;</span>
+                    <div class="details-top">
+                        <h1 class="emojis-details">✨</h1>
+                        <h3 class="ACFdetails">Exotic Harmony</h3>
+                        <p>Un cocktail tropical où la mangue généreuse domine, enveloppant l’ananas juteux, le fruit de la passion acidulé et la douceur crémeuse de la coco, pour une explosion de saveurs fruitées et un plaisir ultra gourmand.</p>
+                    </div>
+                        <h3 class="ingre-details">🧃 Ingrédients :</h3>
+                        <div class="container-ingre">
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥭</span>Jus de Mangue</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🥥</span>Eau de Coco</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🍍</span>Jus d'Ananas</button>
+                            <button class="btningredetails"><span class="EmoDetails-ingre">🌺</span>Jus de Passion</button>
+                            <div>
+                                <button class="ml-ingre1-56">100 ml</button>
+                                <button class="ml-ingre2-56">80 ml</button>
+                                <button class="ml-ingre3-56">50 ml</button>
+                                <button class="ml-ingre4-56">20 ml</button>
+                            </div>
+                        </div>
+                        <div class="details-section">
+                            <h3>📝 Préparation</h3>
+                            <p>Mixez la mangue en grande quantité avec l’ananas et la pulpe de fruit de la passion jusqu’à obtenir une texture lisse et onctueuse. Versez dans un verre rempli de glace, ajoutez la coco pour adoucir le mélange, puis remuez doucement avant de servir bien frais.</p>
+                        </div>
+                    <button class="btn-select-details">Sélectionner ce Cocktail</button>
+                </div>                
+            </div>
+        </div>
+
+        <div class="back" id="backSelect">
+            <div class="Popup-Select">
+                <span class="close" id="Close-Select">&times;</span>
+                <div class="top-Select">
+                    <h1>Préparation du Cocktails ...</h1>
+                </div>
+                <div class="#">
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="home.js"></script>
+</body>
+</html>
